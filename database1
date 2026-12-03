@@ -1,0 +1,30 @@
+import mysql.connector
+from mysql.connector import Error
+
+try:
+    # Establish the connection
+    connection = mysql.connector.connect(
+        host="localhost",       # Use your server IP if connecting remotely
+        user="root",            # Your MySQL username
+        password="your_password",
+        database="your_database" # Optional: omit if you haven't created a DB yet
+    )
+
+    if connection.is_connected():
+        print("Successfully connected to MySQL Server")
+        
+        # Create a cursor object to execute SQL queries
+        cursor = connection.cursor()
+        cursor.execute("SELECT DATABASE();")
+        record = cursor.fetchone()
+        print("Connected to database:", record[0])
+
+except Error as e:
+    print(f"Error connecting to MySQL: {e}")
+
+finally:
+    # Always close the cursor and connection when done
+    if 'connection' in locals() and connection.is_connected():
+        cursor.close()
+        connection.close()
+        print("MySQL connection closed.")
